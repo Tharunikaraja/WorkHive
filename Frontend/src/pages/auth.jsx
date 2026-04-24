@@ -129,7 +129,7 @@ const Auth = () => {
       if (user?.role === 'ADMIN') {
         window.location.href = '/admin';
       } else {
-        window.location.href = '/dashboard';
+        window.location.href = '/member';
       }
     } catch (error) {
       const msg = error.response?.data?.msg || error.response?.data?.message || 'Login failed';
@@ -185,7 +185,7 @@ const Auth = () => {
       setEmail('');
       setName('');
       setMobile('');
-      window.location.href = '/dashboard';
+      window.location.href = '/member';
     } catch (error) {
       const msg = error.response?.data?.msg || error.response?.data?.message || 'Signup failed';
       if (msg === 'User already exists') newErrors.email = 'Email already registered';
@@ -234,6 +234,9 @@ const Auth = () => {
         password,
         orgName: organizationName,
       });
+      // persist created organization id so admin dashboard has context
+      const orgId = response.data?.organizationId || response.data?.organization_id || response.data?.organizationId;
+      if (orgId) localStorage.setItem('orgId', String(orgId));
       // auto-login newly created admin
       const loginRes = await api.post('/auth/login', { email, password });
       localStorage.setItem('token', loginRes.data.token);
@@ -245,7 +248,8 @@ const Auth = () => {
       setEmail('');
       setName('');
       setMobile('');
-      window.location.href = '/dashboard';
+      // after creating org, navigate to member view
+      window.location.href = '/admin';
     } catch (error) {
       const msg = error.response?.data?.msg || error.response?.data?.message || 'Organization creation failed';
       if (msg === 'User already exists') newErrors.email = 'Email already registered';

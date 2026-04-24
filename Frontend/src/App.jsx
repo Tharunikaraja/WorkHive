@@ -10,7 +10,6 @@ function App() {
       <Routes>
         <Route path="/" element={<Auth />} />
         <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/dashboard" element={<MemberDashboard />} />
         <Route path="/member" element={<MemberDashboard />} />
       </Routes>
     </BrowserRouter>
